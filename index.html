@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eco-Diver: TeamSeas 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background-color: #0c4a6e;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* 3D Animated Emoji Effect */
+        @keyframes samsung3D {
+            0%, 100% { transform: translateZ(0) translateY(0) scale(1) rotate(0deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3)); }
+            25% { transform: translateZ(25px) translateY(-5px) scale(1.15) rotate(-8deg); filter: drop-shadow(0 10px 12px rgba(0,0,0,0.4)); }
+            50% { transform: translateZ(10px) translateY(0) scale(1.08) rotate(0deg); filter: drop-shadow(0 5px 8px rgba(0,0,0,0.35)); }
+            75% { transform: translateZ(25px) translateY(-5px) scale(1.15) rotate(8deg); filter: drop-shadow(0 10px 12px rgba(0,0,0,0.4)); }
+        }
+
+        .emoji-3d {
+            display: inline-block;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            animation: samsung3D 3s ease-in-out infinite;
+            font-size: 1.3em;
+            vertical-align: middle;
+        }
+
+        .chat-bubble {
+            animation: bubblePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes bubblePop {
+            from { transform: scale(0.6) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* Custom Scrollbar for Chat */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        @keyframes slotPulse {
+            0%, 100% { border-color: rgba(56, 189, 248, 0.3); transform: scale(1); }
+            50% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); transform: scale(1.02); }
+        }
+        .inventory-full {
+            animation: slotPulse 0.8s infinite;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>

@@ -4,12 +4,34 @@ export interface Position {
   y: number;
 }
 
+export interface PlacedObject {
+  id: string;
+  type: 'trash' | 'bubble' | 'obstacle';
+  x: number; // Horizontal position relative to level start
+  y: number; // Vertical position (0 to GAME_HEIGHT)
+  subType?: string;
+}
+
+export interface MapConfig {
+  id: string;
+  name: string;
+  creator: string;
+  bgColorTop: string;
+  bgColorBottom: string;
+  trashSpawnRate: number;
+  bubbleSpawnRate: number;
+  gameSpeed: number;
+  environmentType: 'tropical' | 'arctic' | 'deep' | 'toxic';
+  placedObjects?: PlacedObject[]; // For manually designed levels
+  levelLength?: number; // Total width of the level
+}
+
 export interface GameObject {
   id: string;
   pos: Position;
   width: number;
   height: number;
-  type: 'trash' | 'bubble';
+  type: 'trash' | 'bubble' | 'obstacle';
   subType?: string;
   velocity: number;
 }
@@ -48,6 +70,8 @@ export interface GameState {
   upgrades: Upgrades;
   unlockedSkins: string[];
   friends: Friend[];
+  customMaps: MapConfig[];
+  selectedMap: MapConfig;
 }
 
 export interface ChatMessage {
@@ -64,4 +88,5 @@ export type NetworkMessage =
   | { type: 'CHAT'; id: string; senderName: string; text: string }
   | { type: 'HEARTBEAT'; id: string; name: string; skinId: string; inventory: number }
   | { type: 'FRIEND_REQUEST'; fromId: string; fromName: string; toId: string }
-  | { type: 'FRIEND_ACCEPT'; fromId: string; fromName: string; toId: string };
+  | { type: 'FRIEND_ACCEPT'; fromId: string; fromName: string; toId: string }
+  | { type: 'PUBLISH_MAP'; map: MapConfig };

@@ -1,4 +1,6 @@
 
+import { MapConfig } from './types';
+
 export const GAME_WIDTH = 800;
 export const GAME_HEIGHT = 600;
 export const PLAYER_SIZE = 60;
@@ -9,6 +11,42 @@ export const BUBBLE_SPAWN_CHANCE = 0.01;
 export const INITIAL_OXYGEN = 100;
 
 export const TRASH_VALUE = 10;
+
+export const DEFAULT_MAPS: MapConfig[] = [
+  {
+    id: 'default-ocean',
+    name: 'Océano Tropical',
+    creator: 'Eco-System',
+    bgColorTop: '#0ea5e9',
+    bgColorBottom: '#0c4a6e',
+    trashSpawnRate: 0.02,
+    bubbleSpawnRate: 0.01,
+    gameSpeed: 1,
+    environmentType: 'tropical'
+  },
+  {
+    id: 'arctic-waste',
+    name: 'Glaciar Tóxico',
+    creator: 'Eco-System',
+    bgColorTop: '#f0f9ff',
+    bgColorBottom: '#0ea5e9',
+    trashSpawnRate: 0.04,
+    bubbleSpawnRate: 0.005,
+    gameSpeed: 0.8,
+    environmentType: 'arctic'
+  },
+  {
+    id: 'abyssal-trench',
+    name: 'Fosa Abisal',
+    creator: 'Eco-System',
+    bgColorTop: '#1e1b4b',
+    bgColorBottom: '#020617',
+    trashSpawnRate: 0.03,
+    bubbleSpawnRate: 0.02,
+    gameSpeed: 1.5,
+    environmentType: 'deep'
+  }
+];
 
 export const SKINS = [
   { id: 'classic', name: 'Classic Yellow', url: 'https://cdn-icons-png.flaticon.com/512/1048/1048953.png', price: 0 },
